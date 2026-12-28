@@ -1,0 +1,44 @@
+/* On-screen keyboard (static/js/remote-keys.js). Used on /vnc and /remote. */
+.rk-panel {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px; margin-top: var(--space-3);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-1, var(--bg-elevated));
+  color: var(--text);
+}
+.rk-panel[hidden] { display: none; }
+.rk-panel.rk-float {
+  position: absolute; left: 8px; right: 8px; bottom: var(--rk-offset, 66px); margin: 0; z-index: 30;
+  max-height: calc(100% - var(--rk-offset, 66px) - 12px); overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(10, 14, 22, 0.94); color: #eef3fb; border-color: rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.rk-head { display: flex; align-items: center; gap: 10px; }
+.rk-head strong { font-size: var(--text-sm); }
+.rk-hint { flex: 1; min-width: 0; font-size: 11px; opacity: 0.7; }
+.rk-close { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.rk-close:hover { background: rgba(127, 127, 127, 0.2); }
+.rk-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rk-key {
+  min-width: 46px; min-height: 42px; padding: 0 12px; border-radius: 8px; cursor: pointer; touch-action: manipulation;
+  border: 1px solid rgba(127, 127, 127, 0.4); background: rgba(127, 127, 127, 0.14); color: inherit;
+  font: inherit; font-size: 13px; font-weight: 600; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.rk-key:hover { background: rgba(127, 127, 127, 0.28); }
+.rk-key:active { transform: translateY(1px); box-shadow: none; }
+.rk-key:focus-visible { outline: 2px solid #5b9dff; outline-offset: 1px; }
+.rk-f { min-width: 42px; padding: 0 8px; font-family: var(--font-mono, monospace); }
+.rk-wide { min-width: 120px; }
+.rk-esc { min-width: 70px; background: #b42318; border-color: #b42318; color: #fff; }
+.rk-esc:hover { background: #d92d20; }
+.rk-mod.is-once { border-color: #5b9dff; box-shadow: inset 0 0 0 2px #5b9dff; }
+.rk-mod.is-locked, .rk-lock.is-locked { background: #1d6fe8; border-color: #1d6fe8; color: #fff; }
+.rk-mod.is-locked::after { content: " \1F512"; font-size: 11px; }
+.rk-combos .rk-key { font-size: 12px; min-height: 38px; }
+.rk-capture { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.4; }
+.rk-capture[hidden] { display: none; }
+.rk-capture input { margin-top: 2px; accent-color: #1d6fe8; }
+.rk-capture em { opacity: 0.7; font-style: normal; }
+@media (max-width: 599px) {
+  .rk-hint { display: none; }
+  .rk-key { min-height: 46px; flex: 1 1 auto; }
+}
+.vnc-viewport-card { --rk-offset: 58px; }

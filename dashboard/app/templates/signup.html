@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% import "_auth.html" as auth %}
+{% block title %}Create account - Zoom Stream Dashboard{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  {{ auth.art() }}
+  <div class="login-card">
+    {{ auth.top() }}
+    <h1>Create your account</h1>
+    <p class="login-sub">Choose a username and password. This page closes after that.</p>
+    {% if error %}<div class="error-box" role="alert">{{ icon("alert-circle", "icon-sm") }} {{ error }}</div>{% endif %}
+    <form method="post" action="/signup">
+      <div class="field">
+        <label class="label" for="username">Username</label>
+        <input class="input" id="username" name="username" value="{{ new_username }}" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\-]{3,32}" title="3 to 32 letters, numbers, dots, dashes or underscores" required autofocus>
+      </div>
+      <div class="field">
+        <label class="label" for="password">Password</label>
+        <div class="input-group">
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+          {{ auth.reveal("password") }}
+        </div>
+        <span class="hint">At least 12 characters.</span>
+      </div>
+      <div class="field">
+        <label class="label" for="confirm">Type the password again</label>
+        <div class="input-group">
+          <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+          {{ auth.reveal("confirm") }}
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg w-full">Create account</button>
+    </form>
+    <div class="login-foot">Sessions expire automatically.</div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ static_url('js/auth.js') }}"></script>{% endblock %}
